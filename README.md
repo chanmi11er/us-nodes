@@ -1,6 +1,6 @@
 # 美国节点库 🇺🇸
 
-只含**美国节点**的 Clash 订阅，每天 **08:00 / 18:00（北京时间）**自动更新。
+只含**美国节点**的 Clash 订阅，每 **4 小时**自动更新一次（北京时间 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00）。
 
 ## 订阅地址
 
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/chanmi11er/us-nodes/main/us-proxies.yaml
 
 ## 节点从哪来
 
-从 22 个公开免费订阅聚合（crazygeeky、TelegaVPN、Barabama、AutoMergePublicNodes、clashfree、NodesRadar、freestash 当日文件等），按节点名字筛出美国节点，去重后取 300 个。每个源最多取 60 个，避免大池子独占名额；只留加密协议（ss/vless/vmess/trojan/hysteria 等），明文 http/socks5 和 Clash Meta 不支持的 ssr 会过滤掉。聚合脚本在 `scripts/aggregate.py`，更新流程在 `.github/workflows/update.yml`。
+从 22 个公开免费订阅聚合（crazygeeky、TelegaVPN、Barabama、AutoMergePublicNodes、clashfree、NodesRadar、freestash 当日文件等），先按节点名字筛出美国节点，再按服务器真实 IP 查归属地，只留真在美国的，去重后取 300 个。每个源最多取 60 个，避免大池子独占名额；只留加密协议（ss/vless/vmess/trojan/hysteria 等），明文 http/socks5 和 Clash Meta 不支持的 ssr 会过滤掉。聚合脚本在 `scripts/aggregate.py`，更新流程在 `.github/workflows/update.yml`。
 
 ## 注意
 
