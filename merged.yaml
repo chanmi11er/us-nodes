@@ -8923,7 +8923,7 @@ proxies:
 proxy-providers:
   muse-us:
     type: http
-    url: https://raw.githubusercontent.com/chanmi11er/us-nodes/main/us.yaml
+    url: https://cdn.jsdelivr.net/gh/chanmi11er/us-nodes@main/us.yaml
     path: ./providers/muse-us.yaml
     interval: 3600
     health-check:
