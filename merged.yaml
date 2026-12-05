@@ -1,8 +1,7 @@
-# MUSE 三订阅合并配置 — 分组与规则取自 MUSE__1.yaml，节点来自 3 个订阅（自动更新）
+# MUSE 两订阅合并配置 — 分组与规则取自 MUSE__1.yaml，节点来自 2 个订阅（自动更新）
 # 订阅1 MUSE 节点库（自建）：300 个真美国节点，5 次/天更新
 # 订阅2 crazygeeky 美国：约 40 个，约 2 小时一测
-# 订阅3 Au1rxx 美国大池子：约 970 个，每小时刷新
-# 导入后三个订阅每小时自动拉取一次，不用重新导文件；分组里 include-all 已开，新节点自动进组
+# 导入后两个订阅每小时自动拉取一次，不用重新导文件；分组里 include-all 已开，新节点自动进组
 proxy-groups:
 - name: AUTO
   type: url-test
@@ -8944,17 +8943,6 @@ proxy-providers:
       interval: 300
     override:
       additional-prefix: '[CG] '
-  au1rxx-us:
-    type: http
-    url: https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-US.yaml
-    path: ./providers/au1rxx-us.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
-    override:
-      additional-prefix: '[AU] '
 dns:
   enable: true
   enhanced-mode: fake-ip
