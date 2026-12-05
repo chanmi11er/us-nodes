@@ -11,7 +11,9 @@
 import datetime
 import json
 import re
+import socket
 import sys
+import time
 import urllib.request
 import urllib.error
 
@@ -130,6 +132,54 @@ def extract_proxies(text):
 AD_RE = re.compile(r"\(购买账号:[^)]*\)")
 
 
+# ---------------------------------------------------------------- IP 归属地核验
+# 节点名字不可信：免费源常把非美国节点也标成“美国”（米贝源 26 个里只有 4 个
+# 真在美国）。所以按服务器真实 IP 查归属地，只有 countryCode == US 的才保留，
+# 查不到归属地的也不要。
+GEO_API = "http://ip-api.com/batch"  # 免费版：每批最多 100 个，每分钟最多 45 次请求
+GEO_BATCH = 100
+GEO_SLEEP = 1.5  # 每次批量查询后停一下，别撞上限
+
+
+def resolve_ip(server):
+    try:
+        socket.inet_aton(server)
+        return server
+    except Exception:
+        pass
+    try:
+        return socket.getaddrinfo(server, None)[0][4][0]
+    except Exception:
+        return None
+
+
+def geo_check_countries(ips):
+    """批量查一批 IP 的归属地国家代码。返回 {ip: countryCode}，查不到的为 None。
+    归属地服务整体不可用时返回 None（调用方据此决定不写文件）。"""
+    out = {}
+    ok_any = False
+    for i in range(0, len(ips), GEO_BATCH):
+        batch = ips[i:i + GEO_BATCH]
+        try:
+            req = urllib.request.Request(
+                GEO_API, data=json.dumps(batch).encode(),
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                res = json.load(resp)
+            for r in res:
+                if r.get("status") == "success" and r.get("countryCode"):
+                    out[r["query"]] = r["countryCode"]
+                    ok_any = True
+                else:
+                    out[r.get("query")] = None
+        except Exception as e:
+            print("归属地查询失败：%s" % e, file=sys.stderr)
+            for ip in batch:
+                out.setdefault(ip, None)
+        time.sleep(GEO_SLEEP)
+    return out if ok_any else None
+
+
 def clean_name(name):
     name = AD_RE.sub("", str(name))
     name = re.sub(r"\s+", " ", name).strip()
@@ -186,7 +236,24 @@ def aggregate():
             src_count += 1
         stats[label] = {"fetched": len(proxies), "us": us_count}
         print("%-18s 抓到 %d 个节点，新增美国 %d 个" % (label, len(proxies), us_count))
-    return merged[:MAX_PROXIES], stats
+    # 名字筛完再按真实 IP 核验归属地，只留真在美国的
+    ip_of = {}
+    for p in merged:
+        ip_of[id(p)] = resolve_ip(str(p.get("server", "")))
+    ips = sorted({ip for ip in ip_of.values() if ip})
+    geo = geo_check_countries(ips)
+    if geo is None:
+        print("归属地服务不可用，本次不写文件", file=sys.stderr)
+        return None, stats
+    kept = []
+    dropped = 0
+    for p in merged:
+        if geo.get(ip_of[id(p)]) == "US":
+            kept.append(p)
+        else:
+            dropped += 1
+    print("归属地核验：保留 %d 个真美国节点，剔除 %d 个" % (len(kept), dropped))
+    return kept[:MAX_PROXIES], stats
 
 
 # ---------------------------------------------------------------- 输出
@@ -224,11 +291,14 @@ def build_config(proxies, updated_hkt):
 
 def main():
     proxies, stats = aggregate()
+    if proxies is None:
+        sys.exit(1)
     now_hkt = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=8))
     ).strftime("%Y-%m-%d %H:%M")
     header = (
         "# 美国节点库 — 只含美国节点，由公开免费订阅聚合\n"
+        "# 已按服务器真实 IP 核验归属地（名字标美国的不算数）\n"
         "# 更新时间（北京时间）：%s\n"
         "# 每天 08:00 / 18:00 自动更新\n"
         "# 来源：%s\n"
