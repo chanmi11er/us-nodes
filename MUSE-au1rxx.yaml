@@ -137,7 +137,7 @@ rules:
 proxy-providers:
   au1rxx-us:
     type: http
-    url: https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-US.yaml
+    url: https://cdn.jsdelivr.net/gh/Au1rxx/free-vpn-subscriptions@main/output/by-country/clash-US.yaml
     path: ./providers/au1rxx-us.yaml
     interval: 3600
     health-check:
