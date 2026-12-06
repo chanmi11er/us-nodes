@@ -1,0 +1,161 @@
+# MUSE 懒人配置 — 开箱即用，不用再改规则
+# 国内直连、国外走代理；不带任何拦截（REJECT）规则，云上深航这类 App 不会被拦
+# 节点：自建 us-nodes 订阅（300 个真美国节点，每天 5 次更新，每小时自动拉一次）
+# 导入：手机 Clash 客户端 → 导入配置 → 从 URL 导入，粘贴下面的订阅链接
+#   https://raw.githubusercontent.com/chanmi11er/us-nodes/main/MUSE-lazy.yaml
+proxy-groups:
+- name: AUTO
+  type: url-test
+  include-all: true
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  max-failed-times: 2
+  include-all-proxies: true
+- name: PROXY
+  type: select
+  include-all: true
+  proxies:
+  - AUTO
+  - DIRECT
+  include-all-proxies: true
+- name: AI
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: YouTube
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: Netflix
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: Telegram
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: Streaming
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: Gaming
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: GitHub
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+- name: Apple
+  type: select
+  include-all: true
+  proxies:
+  - DIRECT
+  - PROXY
+  include-all-proxies: true
+- name: Microsoft
+  type: select
+  include-all: true
+  proxies:
+  - DIRECT
+  - PROXY
+  include-all-proxies: true
+- name: Bilibili
+  type: select
+  include-all: true
+  proxies:
+  - DIRECT
+  - PROXY
+  include-all-proxies: true
+- name: Google FCM
+  type: select
+  include-all: true
+  proxies:
+  - PROXY
+  - DIRECT
+  include-all-proxies: true
+rules:
+- DOMAIN-SUFFIX,shenzhenair.com,DIRECT
+- DOMAIN-SUFFIX,networkbench.com,DIRECT
+- GEOIP,private,DIRECT,no-resolve
+- GEOSITE,private,DIRECT
+- GEOSITE,category-ai-!cn,AI
+- GEOSITE,youtube,YouTube
+- GEOSITE,netflix,Netflix
+- GEOIP,netflix,Netflix,no-resolve
+- GEOSITE,telegram,Telegram
+- GEOIP,telegram,Telegram,no-resolve
+- GEOSITE,disney,Streaming
+- GEOSITE,hbo,Streaming
+- GEOSITE,spotify,Streaming
+- GEOSITE,tiktok,Streaming
+- GEOSITE,twitch,Streaming
+- GEOSITE,primevideo,Streaming
+- GEOSITE,bahamut,Streaming
+- GEOSITE,biliintl,Streaming
+- GEOSITE,dazn,Streaming
+- GEOSITE,hulu,Streaming
+- GEOSITE,abema,Streaming
+- GEOSITE,bbc,Streaming
+- GEOSITE,dmm,Streaming
+- GEOSITE,niconico,Streaming
+- GEOSITE,viu,Streaming
+- GEOSITE,soundcloud,Streaming
+- GEOSITE,discoveryplus,Streaming
+- GEOSITE,epicgames,Gaming
+- GEOSITE,origin,Gaming
+- GEOSITE,sony,Gaming
+- GEOSITE,nintendo,Gaming
+- GEOSITE,steam,Gaming
+- GEOSITE,github,GitHub
+- GEOSITE,apple,Apple
+- GEOSITE,microsoft,Microsoft
+- GEOSITE,bilibili,Bilibili
+- GEOSITE,googlefcm,Google FCM
+- GEOSITE,geolocation-!cn,PROXY
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,PROXY
+proxy-providers:
+  muse-us:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/chanmi11er/us-nodes@main/us.yaml
+    path: ./providers/muse-us.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    override:
+      additional-prefix: '[MUSE] '
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+  - system
+  default-nameserver:
+  - system
+  proxy-server-nameserver:
+  - system
