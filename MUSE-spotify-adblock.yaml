@@ -1,0 +1,47 @@
+# MUSE Spotify 去广告规则（Clash / Mihomo 用，电脑 Clash Verge）
+# 来源：RVX-Spotify（2026 年仍在维护的开源项目）README 里列的 25 个广告/追踪域名，
+# 另加 4 个纯广告域名（Google DoubleClick 系）。只拦广告与追踪域名，不动音乐本身。
+# 注意：spclient.wg.spotify.com 这一条可能影响电台和每日推荐，
+# 如果发现电台/每日推荐打不开，把这一条删掉就行，听歌本身不受影响。
+# 用法（加到电脑 Clash Verge 正在用的配置里）：
+#   rule-providers:
+#     spotify-adblock:
+#       type: http
+#       behavior: domain
+#       url: "https://raw.githubusercontent.com/chanmi11er/us-nodes/main/MUSE-spotify-adblock.yaml"
+#       path: ./ruleset/spotify-adblock.yaml
+#       interval: 86400
+#   rules:
+#     - RULE-SET,spotify-adblock,REJECT
+#     - （下面接你原来的规则……）
+# 这一条必须放在 rules 的最前面，否则 Spotify 的流量会被别的规则先匹配走。
+payload:
+  - DOMAIN-SUFFIX,ads.spotify.com
+  - DOMAIN-SUFFIX,spclient.wg.spotify.com
+  - DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
+  - DOMAIN-SUFFIX,audio2.spotify.com
+  - DOMAIN-SUFFIX,analytics.spotify.com
+  - DOMAIN-SUFFIX,adstats.spotify.com
+  - DOMAIN-SUFFIX,adeventtracker.spotify.com
+  - DOMAIN-SUFFIX,tracking.spotify.com
+  - DOMAIN-SUFFIX,log.spotify.com
+  - DOMAIN-SUFFIX,crashdump.spotify.com
+  - DOMAIN-SUFFIX,sponsored-recommendations.spotify.com
+  - DOMAIN-SUFFIX,desktop.spotify.com
+  - DOMAIN-SUFFIX,weblb-wg.gslb.spotify.com
+  - DOMAIN-SUFFIX,redirect.spotify.net
+  - DOMAIN-SUFFIX,firebaseinstallations.googleapis.com
+  - DOMAIN-SUFFIX,firebase-settings.crashlytics.com
+  - DOMAIN-SUFFIX,cdn.branch.io
+  - DOMAIN-SUFFIX,api2.branch.io
+  - DOMAIN-SUFFIX,pagead2.googlesyndication.com
+  - DOMAIN-SUFFIX,bs.serving-sys.com
+  - DOMAIN-SUFFIX,bounceexchange.com
+  - DOMAIN-SUFFIX,sb.scorecardresearch.com
+  - DOMAIN-SUFFIX,b.scorecardresearch.com
+  - DOMAIN-SUFFIX,segment-data-us-east.zqtk.net
+  - DOMAIN-SUFFIX,live.ravelin.click
+  - DOMAIN-SUFFIX,pubads.g.doubleclick.net
+  - DOMAIN-SUFFIX,securepubads.g.doubleclick.net
+  - DOMAIN-SUFFIX,googleads.g.doubleclick.net
+  - DOMAIN-SUFFIX,googleadservices.com
