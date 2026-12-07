@@ -1,0 +1,1181 @@
+#!name=MUSE Fusion for Clash
+#!desc=基于 miketoryan 广告屏蔽联网版(Fusion)，为 Clash 改写：去掉小火箭专用的 extended-matching，reject-dict/reject-200 改成 Clash 能识别的写法
+
+[Rule]
+
+# ===== 2026-11-25 日志补漏：豆瓣广告服务器 / 微博实时开屏 / 网易广告素材 =====
+# erebor/ad.doubanio 与 iadmatapk 同时收录于 fmz200；仅精确广告主机。
+DOMAIN,erebor.douban.com,REJECT
+DOMAIN,ad.doubanio.com,REJECT
+DOMAIN,bootrealtime.uve.weibo.com,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+
+# ===== 京东广告专用主机：2026-10-13，多库交叉验证；不拦 DNS / 登录 / 支付 / 正常商品 CDN =====
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,bdsp-x.jd.com,REJECT
+DOMAIN,addata.jd.com,REJECT
+DOMAIN,jzt.jd.com,REJECT
+DOMAIN,img-x.jd.com,REJECT
+DOMAIN,ad.3.cn,REJECT
+DOMAIN,perf.m.jd.com,REJECT
+DOMAIN,mars.jd.com,REJECT
+DOMAIN,mllog.jd.com,REJECT
+DOMAIN,xlog.jd.com,REJECT
+DOMAIN,waapdg.jd.com,REJECT
+DOMAIN,second-floor-pro.pf.jd.com,REJECT
+
+# ===== 中国联通开屏广告：2026-10-09 日志定点补丁 =====
+DOMAIN,smartad.10010.com,REJECT
+DOMAIN,m1.ad.10010.com,REJECT
+DOMAIN-SUFFIX,ad.10010.com,REJECT
+
+# ===== 住这儿：正常业务直连（稳定性保护） =====
+DOMAIN,api.5th.zone,DIRECT
+DOMAIN,media.5th.zone,DIRECT
+DOMAIN,i.4009515151.com,DIRECT
+
+# ===== 2026-09-17 精准开屏补丁：12306 / B站 / 百度地图 / 美图秀秀 / 微店 / 微博 / QQ音乐 / 下厨房 =====
+DOMAIN,ad.12306.cn,REJECT
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN,cdn.1rtb.com,REJECT
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,rabbit.tg.meitu.com,REJECT
+DOMAIN,meitubeauty.meitudata.com,REJECT
+DOMAIN,xiuxiu.mobile.meitudata.com,REJECT
+DOMAIN,adservice.sigmob.cn,REJECT
+DOMAIN,tm.sigmob.cn,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adcdn6.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,adclick.tencentmusic.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,p4-ad.adukwai.com,REJECT
+DOMAIN,p66-ad.adkwai.com,REJECT
+DOMAIN,ssp.1rtb.com,REJECT
+DOMAIN,ztoken.uyunad.com,REJECT
+
+# ===== 腾讯手机管家：本轮日志补漏 =====
+DOMAIN,rpt.gdt.qq.com,REJECT
+
+# ===== 闲鱼补充 =====
+DOMAIN,df.tanx.com,REJECT
+DOMAIN,rdstat.tanx.com,REJECT
+DOMAIN,bdlog.tanx.com,REJECT
+DOMAIN,ipm.atm.youku.com,REJECT
+AND,((DOMAIN,acs.m.goofish.com),(NETWORK,UDP)),REJECT
+AND,((DOMAIN,g-acs.m.goofish.com),(NETWORK,UDP)),REJECT
+# 闲鱼 HTTPDNS：按 fmz200 的窄匹配方式拦截，防止 acs/g-acs 解析为裸 IP 绕过 MITM
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+
+# ===== 腾讯手机助手 / 手机管家补充 =====
+DOMAIN,snowflake.qq.com,REJECT
+
+# ===== 后续增强：腾讯手机助手 / 腾讯广点通广告链路 =====
+DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN,sdkreport.e.qq.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,us.l.qq.com,REJECT
+DOMAIN,p.l.qq.com,REJECT
+# 高置信度补强：AWAvenue / Cats-Team / 217heidai 多源交叉确认的腾讯广告素材链路
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,adsmind.apdcdn.tc.qq.com,REJECT
+DOMAIN,adsmind.tc.qq.com,REJECT
+DOMAIN,pgdt.gtimg.com,REJECT
+DOMAIN,adslvfile.qq.com,REJECT
+DOMAIN,adslvseed.qq.com,REJECT
+# 豆瓣开屏：2026-09-17 日志实证漏网的 GDT 素材 / QUIC 主机
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+
+# ===== 后续增强：网易云音乐广告素材 =====
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,admusicpic.music.126.net,REJECT
+DOMAIN,iad.g.163.com,REJECT
+# 高置信度补强：fmz200 / AWAvenue / 217heidai 均收录的网易广告主机
+DOMAIN,ad.bn.netease.com,REJECT
+
+# ===== 后续增强：高德地图 =====
+DOMAIN,amap-aos-info-nogw.amap.com,REJECT
+DOMAIN,free-aos-cdn-image.amap.com,REJECT
+# 高德启动补漏：2026-09-28 日志实证 + 217heidai 收录的 qchannel03 广告域
+DOMAIN-SUFFIX,qchannel03.cn,REJECT
+# 2026-11-01 高德启动时实测仍直连；公开广告过滤列表交叉收录
+DOMAIN,www.qchannel01.cn,REJECT
+
+# ===== 后续增强：微信公众号广告媒体 =====
+DOMAIN,wxa.wxs.qq.com,REJECT
+DOMAIN,wximg.wxs.qq.com,REJECT
+DOMAIN,wxsmw.wxs.qq.com,REJECT
+
+# ===== 微博广告 SDK：日志实证，域名级拦截，不增加 MITM =====
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,sdkaction.biz.weibo.com,REJECT
+DOMAIN,sdkmonitor.biz.weibo.com,REJECT
+DOMAIN,sdkclick.biz.weibo.com,REJECT
+# 高置信度补强：AWAvenue / 217heidai 均收录的微博广告素材主机
+DOMAIN,adimg.uve.weibo.com,REJECT
+
+# ===== 日志实证：途强智能开屏广告 =====
+# com.tuqiang.smart / slot_id=11499
+# 主广告请求
+DOMAIN-SUFFIX,adgain.cn,REJECT
+# 广告素材 CDN（日 志中的 material_url 指向此域名）
+DOMAIN,dspvideo.umeng.com,REJECT
+# 广告曝光 / 点击 / DeepLink
+DOMAIN-SUFFIX,madboxi.com,REJECT
+# 广告上报
+DOMAIN-SUFFIX,datads.cn,REJECT
+# 本次开屏广告伴随调用
+DOMAIN,api.yellow-river.cn,REJECT
+
+# ===== 合并补充：夸克 / 穿山甲广告 =====
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin.byteoversea.com,REJECT
+DOMAIN,ad.toutiao.com,REJECT
+
+# ===== 合并补充：闲鱼 / 百度网盘第三方广告 SDK =====
+DOMAIN-SUFFIX,voiceads.cn,REJECT
+DOMAIN,dsp.ads.umeng.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+# 百度广告 SDK 预配置：2026-10-08 日志实证 + AWAvenue / 217heidai / blackmatrix7 交叉确认
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
+DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+DOMAIN-SUFFIX,58iclick.com,REJECT
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+DOMAIN-SUFFIX,mentamob.com,REJECT
+DOMAIN-SUFFIX,hubcloud.com.cn,REJECT
+DOMAIN-SUFFIX,vlion.cn,REJECT
+DOMAIN-SUFFIX,advlion.com,REJECT
+DOMAIN-SUFFIX,adnplus.cn,REJECT
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN-SUFFIX,adscope.com.cn,REJECT
+DOMAIN-SUFFIX,adxvip.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN-SUFFIX,bulldogcpi.com,REJECT
+DOMAIN-SUFFIX,dpstack.com,REJECT
+DOMAIN-SUFFIX,effirst.com,REJECT
+DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,gyunw.com,REJECT
+DOMAIN-SUFFIX,hzsod.com,REJECT
+DOMAIN-SUFFIX,imp-adedge.appion.app,REJECT
+DOMAIN-SUFFIX,ksapisrv.com,REJECT
+DOMAIN-SUFFIX,kuaiyiad.com,REJECT
+DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,ps.map.baidu.com,REJECT
+DOMAIN-SUFFIX,rtbasia.com,REJECT
+DOMAIN-SUFFIX,s2s.adjust.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,tapdb.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.com,REJECT
+DOMAIN-SUFFIX,umengjmacs.m.taobao.com,REJECT
+DOMAIN-SUFFIX,win.gdt.qq.com,REJECT
+DOMAIN-SUFFIX,zhanzhang.baidu.com,REJECT
+DOMAIN-SUFFIX,zjtoolbar.com,REJECT
+
+# ========== 广告域名 ========== 
+DOMAIN,ad.smaato.net,REJECT
+DOMAIN,ad.inmobi.com,REJECT
+DOMAIN,ads.inmobi.com,REJECT
+DOMAIN,i.l.inmobicdn.net,REJECT
+DOMAIN,m.l.inmobicdn.net,REJECT
+DOMAIN,api.vungle.com,REJECT
+DOMAIN,ads.api.vungle.com,REJECT
+DOMAIN,cdn-lb.vungle.com,REJECT
+DOMAIN,events3alt.adcolony.com,REJECT
+DOMAIN,ads30.adcolony.com,REJECT
+DOMAIN,wd.adcolony.com,REJECT
+DOMAIN,config.unityads.unity3d.com,REJECT
+DOMAIN,ads.prd.ie.internal.unity3d.com,REJECT
+DOMAIN,webview.unityads.unity3d.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+DOMAIN,adservice.google.com.cn,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,static.doubleclick.net,REJECT
+DOMAIN,m.doubleclick.net,REJECT
+DOMAIN,s0.2mdn.net,REJECT
+DOMAIN,securepubads.g.doubleclick.net,REJECT
+DOMAIN,app-measurement.com,REJECT
+DOMAIN,admob.com,REJECT
+DOMAIN,appsflyer.com,REJECT
+DOMAIN,events.appsflyer.com,REJECT
+DOMAIN,t.appsflyer.com,REJECT
+DOMAIN,branch.io,REJECT
+DOMAIN,api.branch.io,REJECT
+DOMAIN,api2.branch.io,REJECT
+DOMAIN,cdn.branch.io,REJECT
+DOMAIN,adjust.com,REJECT
+DOMAIN,app.adjust.com,REJECT
+DOMAIN,app.adjust.net.in,REJECT
+DOMAIN,log.outbrain.com,REJECT
+DOMAIN,widgets.outbrain.com,REJECT
+DOMAIN,amplify.outbrain.com,REJECT
+DOMAIN,api.taboola.com,REJECT
+DOMAIN,trc.taboola.com,REJECT
+DOMAIN,cdn.taboola.com,REJECT
+DOMAIN,trc-events.taboola.com,REJECT
+DOMAIN,ads-twitter.com,REJECT
+DOMAIN,analytics.twitter.com,REJECT
+DOMAIN,static.ads-twitter.com,REJECT
+DOMAIN,ads.linkedin.com,REJECT
+DOMAIN,analytics.pointdrive.linkedin.com,REJECT
+DOMAIN,px.ads.linkedin.com,REJECT
+DOMAIN,ads-api.twitter.com,REJECT
+DOMAIN,adnxs.com,REJECT
+DOMAIN,secure.adnxs.com,REJECT
+DOMAIN,ib.adnxs.com,REJECT
+DOMAIN,acdn.adnxs.com,REJECT
+DOMAIN,adsrvr.org,REJECT
+DOMAIN,insight.adsrvr.org,REJECT
+DOMAIN,match.adsrvr.org,REJECT
+DOMAIN,adform.net,REJECT
+DOMAIN,track.adform.net,REJECT
+DOMAIN,cm.adform.net,REJECT
+DOMAIN,a.dlqm.net,REJECT
+DOMAIN,a.quora.com,REJECT
+DOMAIN,clickserv.sitescout.com,REJECT
+DOMAIN,ads.pubmatic.com,REJECT
+DOMAIN,ads.pubmatic.co.jp,REJECT
+DOMAIN,ads.pubmatic.com.cn,REJECT
+DOMAIN,image6.pubmatic.com,REJECT
+DOMAIN,openbid.pubmatic.com,REJECT
+DOMAIN,ow.pubmatic.com,REJECT
+DOMAIN,showads.pubmatic.com,REJECT
+DOMAIN,track.pubmatic.com,REJECT
+DOMAIN,adn.adnxs.com,REJECT
+DOMAIN,aidps.atdmt.com,REJECT
+DOMAIN,adserver.adtech.de,REJECT
+DOMAIN,adserver.adtechus.com,REJECT
+DOMAIN,aka-cdn-ns.adtech.de,REJECT
+DOMAIN,ad.atdmt.com,REJECT
+DOMAIN,adimg.woopra.com,REJECT
+DOMAIN,admaster.com.cn,REJECT
+DOMAIN,track.admaster.com.cn,REJECT
+DOMAIN,admaster.com,REJECT
+DOMAIN,admaster.net.cn,REJECT
+DOMAIN,admaster.cn,REJECT
+DOMAIN,statics.woopra.com,REJECT
+DOMAIN,api.woopra.com,REJECT
+DOMAIN,static.woopra.com,REJECT
+DOMAIN,ads.yahoo.com,REJECT
+DOMAIN,adserver.yahoo.com,REJECT
+DOMAIN,adtech.yahooinc.com,REJECT
+DOMAIN,adspecs.yahoo.com,REJECT
+DOMAIN,gemini.yahoo.com,REJECT
+DOMAIN,global.adserver.yahoo.com,REJECT
+DOMAIN,partners.tremorhub.com,REJECT
+DOMAIN,ads.nicovideo.jp,REJECT
+DOMAIN,ads.ookla.com,REJECT
+DOMAIN,ads.sportradar.com,REJECT
+DOMAIN,ads.sports.qq.com,REJECT
+DOMAIN,ads.tiktok.com,REJECT
+DOMAIN,ads.snapchat.com,REJECT
+DOMAIN,ads.pinterest.com,REJECT
+DOMAIN,ads.reddit.com,REJECT
+DOMAIN,ads.facebook.com,REJECT
+DOMAIN,ads.instagram.com,REJECT
+DOMAIN,ads.twitch.tv,REJECT
+DOMAIN,ads.tumblr.com,REJECT
+DOMAIN,ads.weather.com,REJECT
+DOMAIN,ads.spotify.com,REJECT
+DOMAIN,adserver.snapads.com,REJECT
+DOMAIN,ads.threads.com,REJECT
+DOMAIN,ads.duolingo.com,REJECT
+DOMAIN,ads.tinder.com,REJECT
+DOMAIN,ads.bumble.com,REJECT
+DOMAIN,ads.hinge.co,REJECT
+DOMAIN,ads.booking.com,REJECT
+DOMAIN,ads.airbnb.com,REJECT
+DOMAIN,ads.uber.com,REJECT
+DOMAIN,ads.lyft.com,REJECT
+DOMAIN,ads.doordash.com,REJECT
+DOMAIN,ads.grubhub.com,REJECT
+DOMAIN,ads.ubereats.com,REJECT
+DOMAIN,ads.instacart.com,REJECT
+DOMAIN,ads.amazon.com,REJECT
+DOMAIN,ads.ebay.com,REJECT
+DOMAIN,ads.walmart.com,REJECT
+DOMAIN,ads.target.com,REJECT
+DOMAIN,ads.bestbuy.com,REJECT
+DOMAIN,ads.etsy.com,REJECT
+DOMAIN,ads.shopify.com,REJECT
+DOMAIN,ads.alibaba.com,REJECT
+DOMAIN,ads.aliexpress.com,REJECT
+DOMAIN,ads.jd.com,REJECT
+DOMAIN,ads.taobao.com,REJECT
+DOMAIN,ads.tmall.com,REJECT
+DOMAIN,ads.pinduoduo.com,REJECT
+# 拼多多：2026-10-08 日志实证的推广素材 CDN，仅精确主机
+DOMAIN,promotion-1.pddpic.com,REJECT
+DOMAIN,ads.meituan.com,REJECT
+DOMAIN,ads.dianping.com,REJECT
+DOMAIN,ads.ele.me,REJECT
+DOMAIN,ads.douban.com,REJECT
+DOMAIN,ads.weibo.com,REJECT
+DOMAIN,ads.zhihu.com,REJECT
+DOMAIN,ads.xiaohongshu.com,REJECT
+DOMAIN,ads.bilibili.com,REJECT
+DOMAIN,ads.kuaishou.com,REJECT
+DOMAIN,ads.douyin.com,REJECT
+DOMAIN,ads.iqiyi.com,REJECT
+DOMAIN,ads.youku.com,REJECT
+DOMAIN,ads.qq.com,REJECT
+DOMAIN,ads.tencent.com,REJECT
+DOMAIN,ads.baidu.com,REJECT
+DOMAIN,ads.sogou.com,REJECT
+DOMAIN,ads.360.cn,REJECT
+DOMAIN,ads.163.com,REJECT
+DOMAIN,ads.sina.com.cn,REJECT
+DOMAIN,ads.sohu.com,REJECT
+DOMAIN,ads.autohome.com.cn,REJECT
+DOMAIN,ads.ctrip.com,REJECT
+DOMAIN,ads.qunar.com,REJECT
+DOMAIN,ads.tuniu.com,REJECT
+DOMAIN,ads.12306.cn,REJECT
+DOMAIN,ads.58.com,REJECT
+DOMAIN,ads.ganji.com,REJECT
+DOMAIN,ads.anjuke.com,REJECT
+DOMAIN,ads.ke.com,REJECT
+DOMAIN,ads.lianjia.com,REJECT
+DOMAIN,ads.zhaopin.com,REJECT
+DOMAIN,ads.boss.com,REJECT
+DOMAIN,ads.lagou.com,REJECT
+DOMAIN,ads.51job.com,REJECT
+DOMAIN,ads.51jobcdn.com,REJECT
+DOMAIN,ads.zhipin.com,REJECT
+DOMAIN,ads.maimai.cn,REJECT
+DOMAIN,ads.moka.com,REJECT
+DOMAIN,ads.liepin.com,REJECT
+DOMAIN,ads.didi.com,REJECT
+DOMAIN,ads.hellobike.com,REJECT
+DOMAIN,ads.cainiao.com,REJECT
+DOMAIN,ads.sf-express.com,REJECT
+DOMAIN,ads.deppon.com,REJECT
+DOMAIN,ads.zto.com,REJECT
+DOMAIN,ads.yto.net.cn,REJECT
+DOMAIN,ads.sto.cn,REJECT
+DOMAIN,ads.yundaex.com,REJECT
+DOMAIN,ads.jdwl.com,REJECT
+DOMAIN,ads.aliyun.com,REJECT
+DOMAIN,ads.huawei.com,REJECT
+DOMAIN,ads.mi.com,REJECT
+DOMAIN,ads.oppo.com,REJECT
+DOMAIN,ads.vivo.com,REJECT
+DOMAIN,ads.lenovo.com,REJECT
+DOMAIN,ads.samsung.com,REJECT
+DOMAIN,ads.oneplus.com,REJECT
+DOMAIN,ads.meizu.com,REJECT
+DOMAIN,ads.nubia.com,REJECT
+DOMAIN,ads.zte.com.cn,REJECT
+DOMAIN,ads.honor.com,REJECT
+DOMAIN,ads.uc.cn,REJECT
+DOMAIN,ads.quark.cn,REJECT
+DOMAIN,ads.alipay.com,REJECT
+DOMAIN,ads.wechat.com,REJECT
+DOMAIN,ads.qqmail.com,REJECT
+DOMAIN,ads.163mail.com,REJECT
+DOMAIN,ads.126.com,REJECT
+DOMAIN,ads.outlook.com,REJECT
+DOMAIN,ads.office.com,REJECT
+DOMAIN,ads.microsoft.com,REJECT
+DOMAIN,ads.bing.com,REJECT
+DOMAIN,ads.skype.com,REJECT
+DOMAIN,ads.teams.microsoft.com,REJECT
+DOMAIN,ads.zoom.us,REJECT
+DOMAIN,ads.slack.com,REJECT
+DOMAIN,ads.discord.com,REJECT
+DOMAIN,ads.telegram.org,REJECT
+DOMAIN,ads.whatsapp.com,REJECT
+DOMAIN,ads.signal.org,REJECT
+DOMAIN,ads.line.me,REJECT
+DOMAIN,ads.kakao.com,REJECT
+DOMAIN,ads.viber.com,REJECT
+DOMAIN,ads.snap.com,REJECT
+DOMAIN,ads.pandora.com,REJECT
+DOMAIN,ads.deezer.com,REJECT
+DOMAIN,ads.soundcloud.com,REJECT
+DOMAIN,ads.apple.com,REJECT
+DOMAIN,ads.itunes.com,REJECT
+DOMAIN,ads.applemusic.com,REJECT
+DOMAIN,ads.netflix.com,REJECT
+DOMAIN,ads.hulu.com,REJECT
+DOMAIN,ads.disneyplus.com,REJECT
+DOMAIN,ads.hbomax.com,REJECT
+DOMAIN,ads.max.com,REJECT
+DOMAIN,ads.primevideo.com,REJECT
+DOMAIN,ads.peacocktv.com,REJECT
+DOMAIN,ads.paramountplus.com,REJECT
+DOMAIN,ads.crunchyroll.com,REJECT
+DOMAIN,ads.tubitv.com,REJECT
+DOMAIN,ads.pluto.tv,REJECT
+DOMAIN,ads.roku.com,REJECT
+DOMAIN,ads.xumo.com,REJECT
+DOMAIN,ads.sling.com,REJECT
+DOMAIN,ads.fubo.tv,REJECT
+DOMAIN,ads.dazn.com,REJECT
+DOMAIN,ads.espn.com,REJECT
+DOMAIN,ads.foxsports.com,REJECT
+DOMAIN,ads.nbcsports.com,REJECT
+DOMAIN,ads.cbssports.com,REJECT
+DOMAIN,ads.nfl.com,REJECT
+DOMAIN,ads.nba.com,REJECT
+DOMAIN,ads.mlb.com,REJECT
+DOMAIN,ads.nhl.com,REJECT
+DOMAIN,ads.fifa.com,REJECT
+DOMAIN,ads.uefa.com,REJECT
+DOMAIN,ads.olympics.com,REJECT
+DOMAIN,ads.formula1.com,REJECT
+DOMAIN,ads.motogp.com,REJECT
+DOMAIN,ads.wwe.com,REJECT
+DOMAIN,ads.ufc.com,REJECT
+DOMAIN,ads.golfchannel.com,REJECT
+DOMAIN,ads.tennis.com,REJECT
+DOMAIN,ads.f1tv.com,REJECT
+DOMAIN,ads.pga.com,REJECT
+DOMAIN,ads.atptour.com,REJECT
+DOMAIN,ads.wtatennis.com,REJECT
+DOMAIN,ads.nascar.com,REJECT
+DOMAIN,ads.indycar.com,REJECT
+DOMAIN,ads.motorsport.com,REJECT
+DOMAIN,ads.bleacherreport.com,REJECT
+DOMAIN,ads.si.com,REJECT
+DOMAIN,ads.goal.com,REJECT
+DOMAIN,ads.transfermarkt.com,REJECT
+DOMAIN,ads.365scores.com,REJECT
+DOMAIN,ads.sofascore.com,REJECT
+DOMAIN,ads.flashscore.com,REJECT
+DOMAIN,ads.livescore.com,REJECT
+DOMAIN,ads.onefootball.com,REJECT
+DOMAIN,ads.fotmob.com,REJECT
+DOMAIN,ads.espncricinfo.com,REJECT
+DOMAIN,ads.cricbuzz.com,REJECT
+DOMAIN,ads.icc-cricket.com,REJECT
+DOMAIN,ads.nytimes.com,REJECT
+DOMAIN,ads.washingtonpost.com,REJECT
+DOMAIN,ads.wsj.com,REJECT
+DOMAIN,ads.reuters.com,REJECT
+DOMAIN,ads.bloomberg.com,REJECT
+DOMAIN,ads.cnn.com,REJECT
+DOMAIN,ads.bbc.com,REJECT
+DOMAIN,ads.foxnews.com,REJECT
+DOMAIN,ads.nbcnews.com,REJECT
+DOMAIN,ads.cbsnews.com,REJECT
+DOMAIN,ads.abcnews.go.com,REJECT
+DOMAIN,ads.theguardian.com,REJECT
+DOMAIN,ads.dailymail.co.uk,REJECT
+DOMAIN,ads.usatoday.com,REJECT
+DOMAIN,ads.latimes.com,REJECT
+DOMAIN,ads.forbes.com,REJECT
+DOMAIN,ads.businessinsider.com,REJECT
+DOMAIN,ads.cnbc.com,REJECT
+DOMAIN,ads.theverge.com,REJECT
+DOMAIN,ads.techcrunch.com,REJECT
+DOMAIN,ads.wired.com,REJECT
+DOMAIN,ads.engadget.com,REJECT
+DOMAIN,ads.arstechnica.com,REJECT
+DOMAIN,ads.macrumors.com,REJECT
+DOMAIN,ads.9to5mac.com,REJECT
+DOMAIN,ads.xda-developers.com,REJECT
+DOMAIN,ads.stackoverflow.com,REJECT
+DOMAIN,ads.github.com,REJECT
+DOMAIN,ads.gitlab.com,REJECT
+DOMAIN,ads.bitbucket.org,REJECT
+DOMAIN,ads.digitalocean.com,REJECT
+DOMAIN,ads.cloudflare.com,REJECT
+DOMAIN,ads.aws.amazon.com,REJECT
+DOMAIN,ads.azure.com,REJECT
+DOMAIN,ads.oracle.com,REJECT
+DOMAIN,ads.ibm.com,REJECT
+DOMAIN,ads.nvidia.com,REJECT
+DOMAIN,ads.amd.com,REJECT
+DOMAIN,ads.intel.com,REJECT
+DOMAIN,ads.qualcomm.com,REJECT
+DOMAIN,ads.mediatek.com,REJECT
+DOMAIN,ads.arm.com,REJECT
+DOMAIN,ads.tesla.com,REJECT
+DOMAIN,ads.bmw.com,REJECT
+DOMAIN,ads.mercedes-benz.com,REJECT
+DOMAIN,ads.audi.com,REJECT
+DOMAIN,ads.volkswagen.com,REJECT
+DOMAIN,ads.toyota.com,REJECT
+DOMAIN,ads.honda.com,REJECT
+DOMAIN,ads.ford.com,REJECT
+DOMAIN,ads.gm.com,REJECT
+DOMAIN,ads.hyundai.com,REJECT
+DOMAIN,ads.kia.com,REJECT
+DOMAIN,ads.nissan.com,REJECT
+DOMAIN,ads.mazda.com,REJECT
+DOMAIN,ads.subaru.com,REJECT
+DOMAIN,ads.lexus.com,REJECT
+DOMAIN,ads.porsche.com,REJECT
+DOMAIN,ads.ferrari.com,REJECT
+DOMAIN,ads.lamborghini.com,REJECT
+DOMAIN,ads.volvo.com,REJECT
+DOMAIN,ads.polestar.com,REJECT
+DOMAIN,ads.rivian.com,REJECT
+DOMAIN,ads.lucidmotors.com,REJECT
+DOMAIN,ads.nio.com,REJECT
+DOMAIN,ads.xpeng.com,REJECT
+DOMAIN,ads.lixiang.com,REJECT
+DOMAIN,ads.byd.com,REJECT
+DOMAIN,ads.geely.com,REJECT
+DOMAIN,ads.changan.com.cn,REJECT
+DOMAIN,ads.gac.com.cn,REJECT
+DOMAIN,ads.saicmotor.com,REJECT
+DOMAIN,ads.gwm.com.cn,REJECT
+DOMAIN,ads.chery.cn,REJECT
+DOMAIN,ads.haval.com,REJECT
+DOMAIN,ads.zeekr.com,REJECT
+DOMAIN,ads.smart.com,REJECT
+DOMAIN,ads.mg.com,REJECT
+DOMAIN,ads.mini.com,REJECT
+DOMAIN,ads.rolls-roycemotorcars.com,REJECT
+DOMAIN,ads.bentleymotors.com,REJECT
+DOMAIN,ads.astonmartin.com,REJECT
+DOMAIN,ads.mclaren.com,REJECT
+DOMAIN,ads.lotus.com,REJECT
+DOMAIN,ads.maserati.com,REJECT
+DOMAIN,ads.alfa-romeo.com,REJECT
+DOMAIN,ads.jeep.com,REJECT
+DOMAIN,ads.dodge.com,REJECT
+DOMAIN,ads.chrysler.com,REJECT
+DOMAIN,ads.ramtrucks.com,REJECT
+DOMAIN,ads.chevrolet.com,REJECT
+DOMAIN,ads.cadillac.com,REJECT
+DOMAIN,ads.buick.com,REJECT
+DOMAIN,ads.gmc.com,REJECT
+DOMAIN,ads.lincoln.com,REJECT
+DOMAIN,ads.acura.com,REJECT
+DOMAIN,ads.infiniti.com,REJECT
+DOMAIN,ads.genesis.com,REJECT
+DOMAIN,ads.mitsubishi-motors.com,REJECT
+DOMAIN,ads.suzuki.com,REJECT
+DOMAIN,ads.isuzu.co.jp,REJECT
+DOMAIN,ads.daihatsu.com,REJECT
+DOMAIN,ads.tata.com,REJECT
+DOMAIN,ads.mahindra.com,REJECT
+DOMAIN,ads.proton.com,REJECT
+DOMAIN,ads.perodua.com.my,REJECT
+DOMAIN,ads.vinfastauto.com,REJECT
+DOMAIN,ads.gacmotor.com,REJECT
+DOMAIN,ads.baicmotor.com,REJECT
+DOMAIN,ads.jac.com.cn,REJECT
+DOMAIN,ads.dongfeng.com.cn,REJECT
+DOMAIN,ads.faw.com,REJECT
+DOMAIN,ads.hongqi-auto.com,REJECT
+DOMAIN,ads.wuling.com,REJECT
+DOMAIN,ads.baojun.com,REJECT
+DOMAIN,ads.lynkco.com,REJECT
+DOMAIN,ads.avatr.com,REJECT
+DOMAIN,ads.arcfox.com.cn,REJECT
+DOMAIN,ads.deepal.com.cn,REJECT
+DOMAIN,ads.leapmotor.com,REJECT
+DOMAIN,ads.oraev.com,REJECT
+DOMAIN,ads.aion.com.cn,REJECT
+DOMAIN,ads.hyptec.com,REJECT
+DOMAIN,ads.aito.com,REJECT
+DOMAIN,ads.luxeed.com,REJECT
+DOMAIN,ads.stelato.com,REJECT
+DOMAIN,ads.maextro.com,REJECT
+DOMAIN,ads.im.com,REJECT
+DOMAIN,ads.risingauto.com,REJECT
+DOMAIN,ads.hozonauto.com,REJECT
+DOMAIN,ads.netaauto.com,REJECT
+DOMAIN,ads.seres.com.cn,REJECT
+DOMAIN,ads.denza.com,REJECT
+DOMAIN,ads.yangwangauto.com,REJECT
+DOMAIN,ads.fangchengbao.com,REJECT
+DOMAIN,ads.geelygalaxy.com,REJECT
+DOMAIN,ads.icar.com.cn,REJECT
+DOMAIN,ads.exeedcars.com,REJECT
+DOMAIN,ads.jetour.com.cn,REJECT
+DOMAIN,ads.roewe.com.cn,REJECT
+DOMAIN,ads.maxus.com.cn,REJECT
+DOMAIN,ads.imotors.com.cn,REJECT
+DOMAIN,ads.beijingauto.com.cn,REJECT
+DOMAIN,ads.bestune.com.cn,REJECT
+DOMAIN,ads.venucia.com,REJECT
+DOMAIN,ads.geelyauto.com.cn,REJECT
+DOMAIN,ads.greatwallmotor.com,REJECT
+DOMAIN,ads.changanford.cn,REJECT
+DOMAIN,ads.jointventure.com,REJECT
+DOMAIN,ads.yemaauto.cn,REJECT
+DOMAIN,ads.soueast-motor.com,REJECT
+DOMAIN,ads.lifan.com,REJECT
+DOMAIN,ads.zotye.com,REJECT
+DOMAIN,ads.haima.com,REJECT
+DOMAIN,ads.hantengauto.com,REJECT
+DOMAIN,ads.weichai.com,REJECT
+DOMAIN,ads.foton.com.cn,REJECT
+DOMAIN,ads.jmc.com.cn,REJECT
+DOMAIN,ads.kinglong.com.cn,REJECT
+DOMAIN,ads.yutong.com,REJECT
+DOMAIN,ads.zhongtong.com,REJECT
+DOMAIN,ads.higer.com,REJECT
+DOMAIN,ads.ankai.com,REJECT
+DOMAIN,ads.nanjinggoldendragon.com,REJECT
+DOMAIN,ads.sinotruk.com,REJECT
+DOMAIN,ads.shacman.com,REJECT
+DOMAIN,ads.dongfengtrucks.com,REJECT
+DOMAIN,ads.fawjiefang.com,REJECT
+DOMAIN,ads.dayun.com,REJECT
+DOMAIN,ads.beiben.com.cn,REJECT
+DOMAIN,ads.camc.com.cn,REJECT
+DOMAIN,ads.jacmotors.com,REJECT
+DOMAIN,ads.xcmg.com,REJECT
+DOMAIN,ads.sanyglobal.com,REJECT
+DOMAIN,ads.zoomlion.com,REJECT
+DOMAIN,ads.liugong.com,REJECT
+DOMAIN,ads.lovol.com,REJECT
+DOMAIN,ads.shantui.com,REJECT
+DOMAIN,ads.johndeere.com,REJECT
+DOMAIN,ads.caterpillar.com,REJECT
+DOMAIN,ads.komatsu.com,REJECT
+DOMAIN,ads.hitachicm.com,REJECT
+DOMAIN,ads.kubota.com,REJECT
+DOMAIN,ads.volvoce.com,REJECT
+DOMAIN,ads.jcb.com,REJECT
+DOMAIN,ads.casece.com,REJECT
+DOMAIN,ads.newholland.com,REJECT
+DOMAIN,ads.doosan.com,REJECT
+DOMAIN,ads.develon.com,REJECT
+DOMAIN,ads.bobcat.com,REJECT
+DOMAIN,ads.manitou.com,REJECT
+DOMAIN,ads.terex.com,REJECT
+DOMAIN,ads.genielift.com,REJECT
+DOMAIN,ads.skyjack.com,REJECT
+DOMAIN,ads.haulotte.com,REJECT
+DOMAIN,ads.snorkellifts.com,REJECT
+DOMAIN,ads.konecranes.com,REJECT
+DOMAIN,ads.liebherr.com,REJECT
+DOMAIN,ads.groveworldwide.com,REJECT
+DOMAIN,ads.linkbelt.com,REJECT
+DOMAIN,ads.tadano.com,REJECT
+DOMAIN,ads.kobelco-cranes.com,REJECT
+DOMAIN,ads.sumitomokenki.com,REJECT
+DOMAIN,ads.takeuchi-us.com,REJECT
+DOMAIN,ads.yanmar.com,REJECT
+DOMAIN,ads.ihi.co.jp,REJECT
+DOMAIN,ads.kato-works.co.jp,REJECT
+DOMAIN,ads.aichi-corp.co.jp,REJECT
+DOMAIN,ads.tcmglobal.com,REJECT
+DOMAIN,ads.toyotaforklift.com,REJECT
+DOMAIN,ads.mitsubishilogisnext.com,REJECT
+DOMAIN,ads.crown.com,REJECT
+DOMAIN,ads.hyster-yale.com,REJECT
+DOMAIN,ads.raymondcorp.com,REJECT
+DOMAIN,ads.unicarriers.com,REJECT
+DOMAIN,ads.clarkmhc.com,REJECT
+DOMAIN,ads.komatsu-forklift.com,REJECT
+DOMAIN,ads.doosanlift.com,REJECT
+DOMAIN,ads.hyundai-forklift.com,REJECT
+DOMAIN,ads.ep-ep.com,REJECT
+DOMAIN,ads.hangcha.com,REJECT
+DOMAIN,ads.helichina.com,REJECT
+DOMAIN,ads.noblelift.com,REJECT
+DOMAIN,ads.unforklift.com,REJECT
+DOMAIN,ads.bydforklift.com,REJECT
+DOMAIN,ads.lithiumforklift.com,REJECT
+DOMAIN,ads.xilin.com,REJECT
+DOMAIN,ads.sinolift.com,REJECT
+DOMAIN,ads.mima.com.cn,REJECT
+DOMAIN,ads.vmaxforklift.com,REJECT
+DOMAIN,ads.klift.com.cn,REJECT
+DOMAIN,ads.zoomlion-forklift.com,REJECT
+DOMAIN,ads.good-sense.com,REJECT
+DOMAIN,ads.gseriesforklift.com,REJECT
+DOMAIN,ads.linde-mh.com,REJECT
+DOMAIN,ads.still.de,REJECT
+DOMAIN,ads.jungheinrich.com,REJECT
+DOMAIN,ads.baoli-mh.com,REJECT
+DOMAIN,ads.kiongroup.com,REJECT
+DOMAIN,ads.toyota-industries.com,REJECT
+DOMAIN,ads.mhi.com,REJECT
+DOMAIN,ads.cargotec.com,REJECT
+DOMAIN,ads.kalmar.com,REJECT
+DOMAIN,ads.terberg.com,REJECT
+DOMAIN,ads.konecraneslifttrucks.com,REJECT
+DOMAIN,ads.sennebogen.com,REJECT
+DOMAIN,ads.fantuzzi.com,REJECT
+DOMAIN,ads.sanyforklift.com,REJECT
+DOMAIN,ads.lovol-forklift.com,REJECT
+DOMAIN,ads.xcmgforklift.com,REJECT
+DOMAIN,ads.shantuiforklift.com,REJECT
+DOMAIN,ads.liugongforklift.com,REJECT
+DOMAIN,ads.caterpillarforklift.com,REJECT
+DOMAIN,ads.mitsubishiforklift.com,REJECT
+DOMAIN,ads.hyster.com,REJECT
+DOMAIN,ads.yale.com,REJECT
+DOMAIN,ads.nissan-forklift.com,REJECT
+DOMAIN,ads.tcm-forklift.com,REJECT
+DOMAIN,ads.unicarriers.co.jp,REJECT
+DOMAIN,ads.clarkforklift.com,REJECT
+DOMAIN,ads.toyotaforklift.eu,REJECT
+DOMAIN,ads.lindemh.com.cn,REJECT
+DOMAIN,ads.jungheinrich.cn,REJECT
+DOMAIN,ads.still.cn,REJECT
+DOMAIN,ads.baoli.com,REJECT
+DOMAIN,ads.heli.com,REJECT
+DOMAIN,ads.hangcha.com.cn,REJECT
+DOMAIN,ads.epforklift.com,REJECT
+DOMAIN,ads.noblelift.cn,REJECT
+DOMAIN,ads.mima-forklift.com,REJECT
+DOMAIN,ads.vmax.com.cn,REJECT
+DOMAIN,ads.sinoliftforklift.com,REJECT
+DOMAIN,ads.bydforklift.cn,REJECT
+DOMAIN,ads.xilinlift.com,REJECT
+DOMAIN,ads.unlift.com,REJECT
+DOMAIN,ads.zoomlionforklift.cn,REJECT
+DOMAIN,ads.hc-forklift.com,REJECT
+DOMAIN,ads.ce-forklift.com,REJECT
+DOMAIN,ads.jacforklift.com,REJECT
+DOMAIN,ads.fotonforklift.com,REJECT
+DOMAIN,ads.sinotrukforklift.com,REJECT
+DOMAIN,ads.dongfengforklift.com,REJECT
+DOMAIN,ads.fawforklift.com,REJECT
+DOMAIN,ads.jmc-forklift.com,REJECT
+DOMAIN,ads.golden-dragon.com,REJECT
+DOMAIN,ads.yutongforklift.com,REJECT
+DOMAIN,ads.kinglongforklift.com,REJECT
+DOMAIN,ads.zhongtongforklift.com,REJECT
+DOMAIN,ads.higerforklift.com,REJECT
+DOMAIN,ads.ankaiforklift.com,REJECT
+DOMAIN,ads.nanjinggoldendragonforklift.com,REJECT
+DOMAIN,ads.fawjiefangforklift.com,REJECT
+DOMAIN,ads.shacmanforklift.com,REJECT
+DOMAIN,ads.beibenforklift.com,REJECT
+DOMAIN,ads.dayunforklift.com,REJECT
+DOMAIN,ads.camcforklift.com,REJECT
+DOMAIN,ads.xcmgforklift.cn,REJECT
+DOMAIN,ads.sanyforklift.cn,REJECT
+DOMAIN,ads.zoomlionforklift.com,REJECT
+DOMAIN,ads.liugongforklift.cn,REJECT
+DOMAIN,ads.lovolforklift.com,REJECT
+DOMAIN,ads.shantuiforklift.cn,REJECT
+DOMAIN,ads.johndeereforklift.com,REJECT
+DOMAIN,ads.caterpillarforklift.cn,REJECT
+DOMAIN,ads.komatsuforklift.com,REJECT
+DOMAIN,ads.hitachiforklift.com,REJECT
+DOMAIN,ads.kubotaforklift.com,REJECT
+DOMAIN,ads.volvoceforklift.com,REJECT
+DOMAIN,ads.jcbforklift.com,REJECT
+DOMAIN,ads.caseforklift.com,REJECT
+DOMAIN,ads.newhollandforklift.com,REJECT
+DOMAIN,ads.develonforklift.com,REJECT
+DOMAIN,ads.bobcatforklift.com,REJECT
+DOMAIN,ads.manitouforklift.com,REJECT
+DOMAIN,ads.terexforklift.com,REJECT
+DOMAIN,ads.genieforklift.com,REJECT
+DOMAIN,ads.skyjackforklift.com,REJECT
+DOMAIN,ads.haulotteforklift.com,REJECT
+DOMAIN,ads.snorkelliftsforklift.com,REJECT
+DOMAIN,ads.konecranesforklift.com,REJECT
+DOMAIN,ads.liebherrforklift.com,REJECT
+DOMAIN,ads.groveforklift.com,REJECT
+DOMAIN,ads.linkbeltforklift.com,REJECT
+DOMAIN,ads.tadanoforklift.com,REJECT
+DOMAIN,ads.kobelcoforklift.com,REJECT
+DOMAIN,ads.sumitomoforklift.com,REJECT
+DOMAIN,ads.takeuchiforklift.com,REJECT
+DOMAIN,ads.yanmarforklift.com,REJECT
+DOMAIN,ads.ihiforklift.com,REJECT
+DOMAIN,ads.katoforklift.com,REJECT
+DOMAIN,ads.aichiforklift.com,REJECT
+DOMAIN,ads.tcmforklift.com,REJECT
+DOMAIN,ads.toyota-forklift.com,REJECT
+DOMAIN,ads.mitsubishilogisnextforklift.com,REJECT
+DOMAIN,ads.crownforklift.com,REJECT
+DOMAIN,ads.hysterforklift.com,REJECT
+DOMAIN,ads.raymondforklift.com,REJECT
+DOMAIN,ads.unicarriersforklift.com,REJECT
+DOMAIN,ads.clarkforklift.cn,REJECT
+DOMAIN,ads.komatsuforklift.cn,REJECT
+DOMAIN,ads.doosanforklift.com,REJECT
+DOMAIN,ads.hyundaiforklift.com,REJECT
+DOMAIN,ads.epforklift.cn,REJECT
+DOMAIN,ads.hangchaforklift.com,REJECT
+DOMAIN,ads.heliforklift.com,REJECT
+DOMAIN,ads.noble-lift.com,REJECT
+DOMAIN,ads.unforklift.cn,REJECT
+DOMAIN,ads.bydforklift.com.cn,REJECT
+DOMAIN,ads.xilinforklift.com,REJECT
+DOMAIN,ads.sinoliftforklift.cn,REJECT
+DOMAIN,ads.mimaforklift.com,REJECT
+DOMAIN,ads.vmaxforklift.cn,REJECT
+DOMAIN,ads.kliftforklift.com,REJECT
+DOMAIN,ads.zoomlionforklift.com.cn,REJECT
+DOMAIN,ads.goodsenseforklift.com,REJECT
+DOMAIN,ads.gseries-forklift.com,REJECT
+DOMAIN,ads.lindeforklift.com,REJECT
+DOMAIN,ads.stillforklift.com,REJECT
+DOMAIN,ads.jungheinrichforklift.com,REJECT
+DOMAIN,ads.baoliforklift.com,REJECT
+DOMAIN,ads.kionforklift.com,REJECT
+DOMAIN,ads.toyotaindustriesforklift.com,REJECT
+DOMAIN,ads.mhiforklift.com,REJECT
+DOMAIN,ads.cargotecforklift.com,REJECT
+DOMAIN,ads.kalmarforklift.com,REJECT
+DOMAIN,ads.terbergforklift.com,REJECT
+DOMAIN,ads.konecraneslifttrucksforklift.com,REJECT
+DOMAIN,ads.sennebogenforklift.com,REJECT
+DOMAIN,ads.fantuzziforklift.com,REJECT
+DOMAIN,ads.lovolforklift.cn,REJECT
+DOMAIN,ads.xcmgforklift.com.cn,REJECT
+DOMAIN,ads.shantuiforklift.com.cn,REJECT
+DOMAIN,ads.liugongforklift.com.cn,REJECT
+DOMAIN,ads.caterpillarforklift.com.cn,REJECT
+DOMAIN,ads.mitsubishiforklift.cn,REJECT
+DOMAIN,ads.hysterforklift.cn,REJECT
+DOMAIN,ads.yaleforklift.cn,REJECT
+DOMAIN,ads.nissanforklift.com,REJECT
+DOMAIN,ads.tcmforklift.cn,REJECT
+DOMAIN,ads.unicarriersforklift.co.jp,REJECT
+DOMAIN,ads.clarkforklift.jp,REJECT
+DOMAIN,ads.toyotaforklift.jp,REJECT
+DOMAIN,ads.lindemh.jp,REJECT
+DOMAIN,ads.jungheinrich.jp,REJECT
+DOMAIN,ads.still.jp,REJECT
+DOMAIN,ads.baoli.jp,REJECT
+DOMAIN,ads.heli.jp,REJECT
+DOMAIN,ads.hangcha.jp,REJECT
+DOMAIN,ads.epforklift.jp,REJECT
+DOMAIN,ads.noblelift.jp,REJECT
+DOMAIN,ads.mima.jp,REJECT
+DOMAIN,ads.vmax.jp,REJECT
+DOMAIN,ads.sinolift.jp,REJECT
+DOMAIN,ads.bydforklift.jp,REJECT
+DOMAIN,ads.xilin.jp,REJECT
+DOMAIN,ads.unlift.jp,REJECT
+DOMAIN,ads.zoomlion.jp,REJECT
+DOMAIN,ads.hcforklift.jp,REJECT
+DOMAIN,ads.ceforklift.jp,REJECT
+DOMAIN,ads.jacforklift.jp,REJECT
+DOMAIN,ads.fotonforklift.jp,REJECT
+DOMAIN,ads.sinotrukforklift.jp,REJECT
+DOMAIN,ads.dongfengforklift.jp,REJECT
+DOMAIN,ads.fawforklift.jp,REJECT
+DOMAIN,ads.jmcforklift.jp,REJECT
+DOMAIN,ads.golden-dragon.jp,REJECT
+DOMAIN,ads.yutongforklift.jp,REJECT
+DOMAIN,ads.kinglongforklift.jp,REJECT
+DOMAIN,ads.zhongtongforklift.jp,REJECT
+DOMAIN,ads.higerforklift.jp,REJECT
+DOMAIN,ads.ankaiforklift.jp,REJECT
+DOMAIN,ads.nanjinggoldendragonforklift.jp,REJECT
+DOMAIN,ads.fawjiefangforklift.jp,REJECT
+DOMAIN,ads.shacmanforklift.jp,REJECT
+DOMAIN,ads.beibenforklift.jp,REJECT
+DOMAIN,ads.dayunforklift.jp,REJECT
+DOMAIN,ads.camcforklift.jp,REJECT
+DOMAIN,ads.xcmgforklift.jp,REJECT
+DOMAIN,ads.sanyforklift.jp,REJECT
+DOMAIN,ads.zoomlionforklift.jp,REJECT
+DOMAIN,ads.liugongforklift.jp,REJECT
+DOMAIN,ads.lovolforklift.jp,REJECT
+DOMAIN,ads.shantuiforklift.jp,REJECT
+DOMAIN,ads.johndeereforklift.jp,REJECT
+DOMAIN,ads.caterpillarforklift.jp,REJECT
+DOMAIN,ads.komatsuforklift.jp,REJECT
+DOMAIN,ads.hitachiforklift.jp,REJECT
+DOMAIN,ads.kubotaforklift.jp,REJECT
+DOMAIN,ads.volvoceforklift.jp,REJECT
+DOMAIN,ads.jcbforklift.jp,REJECT
+DOMAIN,ads.caseforklift.jp,REJECT
+DOMAIN,ads.newhollandforklift.jp,REJECT
+DOMAIN,ads.develonforklift.jp,REJECT
+DOMAIN,ads.bobcatforklift.jp,REJECT
+DOMAIN,ads.manitouforklift.jp,REJECT
+DOMAIN,ads.terexforklift.jp,REJECT
+DOMAIN,ads.genieforklift.jp,REJECT
+DOMAIN,ads.skyjackforklift.jp,REJECT
+DOMAIN,ads.haulotteforklift.jp,REJECT
+DOMAIN,ads.snorkelliftsforklift.jp,REJECT
+DOMAIN,ads.konecranesforklift.jp,REJECT
+DOMAIN,ads.liebherrforklift.jp,REJECT
+DOMAIN,ads.groveforklift.jp,REJECT
+DOMAIN,ads.linkbeltforklift.jp,REJECT
+DOMAIN,ads.tadanoforklift.jp,REJECT
+DOMAIN,ads.kobelcoforklift.jp,REJECT
+DOMAIN,ads.sumitomoforklift.jp,REJECT
+DOMAIN,ads.takeuchiforklift.jp,REJECT
+DOMAIN,ads.yanmarforklift.jp,REJECT
+DOMAIN,ads.ihiforklift.jp,REJECT
+DOMAIN,ads.katoforklift.jp,REJECT
+DOMAIN,ads.aichiforklift.jp,REJECT
+DOMAIN,ads.tcmforklift.jp,REJECT
+DOMAIN,ads.toyota-forklift.jp,REJECT
+DOMAIN,ads.mitsubishilogisnextforklift.jp,REJECT
+DOMAIN,ads.crownforklift.jp,REJECT
+DOMAIN,ads.hysterforklift.jp,REJECT
+DOMAIN,ads.raymondforklift.jp,REJECT
+DOMAIN,ads.unicarriersforklift.jp,REJECT
+DOMAIN,ads.doosanforklift.jp,REJECT
+DOMAIN,ads.hyundaiforklift.jp,REJECT
+DOMAIN,ads.hangchaforklift.jp,REJECT
+DOMAIN,ads.heliforklift.jp,REJECT
+DOMAIN,ads.unforklift.jp,REJECT
+DOMAIN,ads.xilinforklift.jp,REJECT
+DOMAIN,ads.sinoliftforklift.jp,REJECT
+DOMAIN,ads.mimaforklift.jp,REJECT
+DOMAIN,ads.vmaxforklift.jp,REJECT
+DOMAIN,ads.kliftforklift.jp,REJECT
+DOMAIN,ads.goodsenseforklift.jp,REJECT
+DOMAIN,ads.gseriesforklift.jp,REJECT
+DOMAIN,ads.lindeforklift.jp,REJECT
+DOMAIN,ads.stillforklift.jp,REJECT
+DOMAIN,ads.jungheinrichforklift.jp,REJECT
+DOMAIN,ads.baoliforklift.jp,REJECT
+DOMAIN,ads.kionforklift.jp,REJECT
+DOMAIN,ads.toyotaindustriesforklift.jp,REJECT
+DOMAIN,ads.mhiforklift.jp,REJECT
+DOMAIN,ads.cargotecforklift.jp,REJECT
+DOMAIN,ads.kalmarforklift.jp,REJECT
+DOMAIN,ads.terbergforklift.jp,REJECT
+DOMAIN,ads.konecraneslifttrucksforklift.jp,REJECT
+DOMAIN,ads.sennebogenforklift.jp,REJECT
+DOMAIN,ads.fantuzziforklift.jp,REJECT
+
+# BEGIN DAILY SAFE AD DOMAINS
+DOMAIN,ad-cdn.qingting.fm,REJECT
+DOMAIN,ad-r.soulapp.cn,REJECT
+DOMAIN,ad-reward.soulapp.cn,REJECT
+DOMAIN,ad-stat.ksosoft.com,REJECT
+DOMAIN,ad.21cn.com,REJECT
+DOMAIN,ad.360in.com,REJECT
+DOMAIN,ad.chelaile.net.cn,REJECT
+DOMAIN,ad.hpplay.cn,REJECT
+DOMAIN,ad.k.21cn.com,REJECT
+DOMAIN,ad.mcloud.139.com,REJECT
+DOMAIN,ad.mobile.youku.com,REJECT
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,ad.seeyouyima.com,REJECT
+DOMAIN,ad.yixin.im,REJECT
+DOMAIN,ad.zijieapi.com,REJECT
+DOMAIN,adcdn.hpplay.cn,REJECT
+DOMAIN,adfile.wifi8.com,REJECT
+DOMAIN,adlaunch.moji.com,REJECT
+DOMAIN,adlaunch.qingting.fm,REJECT
+DOMAIN,adlog.vivo.com.cn,REJECT
+DOMAIN,admarket.21cn.com,REJECT
+DOMAIN,admarketing.yahoo.net,REJECT
+DOMAIN,admonitor.thepaper.cn,REJECT
+DOMAIN,adnew.wifi8.com,REJECT
+DOMAIN,adpai.thepaper.cn,REJECT
+DOMAIN,adproxy.autohome.com.cn,REJECT
+DOMAIN,adreport.adtianmai.com,REJECT
+DOMAIN,adreq.vivo.com.cn,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-marketing-vivofs.vivo.com.cn,REJECT
+DOMAIN,ads-shopping.shouqianba.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,ads.95516.com,REJECT
+DOMAIN,ads.aplus.pptv.com,REJECT
+DOMAIN,ads.aplusapi.pptv.com,REJECT
+DOMAIN,ads.auctions.yahoo.com,REJECT
+DOMAIN,ads.cup.com.cn,REJECT
+DOMAIN,ads.finance.yahoo.com,REJECT
+DOMAIN,ads.mojicdn.com,REJECT
+DOMAIN,ads.service.kugou.com,REJECT
+DOMAIN,ads.yahoo.de,REJECT
+DOMAIN,adsapi.snapchat.com,REJECT
+DOMAIN,adsdk.vivo.com.cn,REJECT
+DOMAIN,adse.wsa.ximalaya.com,REJECT
+DOMAIN,adsehera.ximalaya.com,REJECT
+DOMAIN,adserviceretry.kugou.com,REJECT
+DOMAIN,adsstatic.vivo.com.cn,REJECT
+DOMAIN,adv-ads.variflight.com,REJECT
+DOMAIN,advertise.baicizhan.com,REJECT
+DOMAIN,advertise.baicizhan.org,REJECT
+DOMAIN,adx-os.bridgeturbo.com,REJECT
+DOMAIN,adx.adtaipo.com,REJECT
+DOMAIN,adx.yiche.com,REJECT
+DOMAIN,adxapi.readgps.com,REJECT
+DOMAIN,adxlog.vivo.com.cn,REJECT
+DOMAIN,app-ad.variflight.com,REJECT
+DOMAIN,cdn-new-ad.wtzw.com,REJECT
+DOMAIN,img.auction-ads.wpscdn.cn,REJECT
+DOMAIN,iqiyim.adtrack.enlightent.cn,REJECT
+DOMAIN,mobad.ijinshan.com,REJECT
+DOMAIN,optimus-ads.amap.com,REJECT
+DOMAIN,optimus-ads.amap.com.w.alikunlun.com,REJECT
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
+DOMAIN,soul-ad.soulapp.cn,REJECT
+DOMAIN,t-ads.xiaohongshu.com,REJECT
+DOMAIN,yk-ssp.ad.youku.com,REJECT
+DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+DOMAIN-SUFFIX,erebor.douban.com,REJECT
+# END DAILY SAFE AD DOMAINS
+
+[URL Rewrite]
+
+# ===== 2026-10-13 定向广告与开屏缓存补强（京东 / 联通 / 闲鱼） =====
+# 京东广告素材路径：仅命中广告专用目录，正常商品图片不拦截。
+^https?:\/\/m\.360buyimg\.com\/jddjadvertise\/ - reject
+# 中国联通：仅广告投放入口；账户列表、全局配置、登录及缴费接口保留。
+# 2026-10-15 实机日志定点补漏：联通首页顶部广告与活动弹窗（仅精确命中这两个接口）
+# 闲鱼：专用广告素材 / 活动弹层，不拦商品推荐、发布或支付。
+^https?:\/\/h5\.m\.goofish\.com\/app\/idleFish-F2e\/idlefish-pop(?:\/|\?|$) - reject
+
+
+# ===== 精准开屏接口：成熟库规则 + 本机日志交叉验证 =====
+^https?:\/\/mea\.meitudata\.com\/kaiping(?:\?.*)?$ - reject
+^https?:\/\/thor\.weidian\.com\/ares\/home\.splash(?:\?.*)?$ - reject
+^https?:\/\/api\.xiachufang\.com\/v\d\/ad/ - reject
+# B站的四个开屏入口统一由 bili-splash 返回成功的空广告配置，避免抢先 reject。
+
+# ===== 腾讯手机管家 + 住这儿 开屏广告 =====
+# ===== 住这儿：广告接口 =====
+
+^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} - reject
+^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list - reject
+# 住这儿当前版本：日志实证广告列表接口
+
+# ===== 后续增强：网易云音乐广告下发 =====
+# 日志中 /xeapi/ad/loading/get、bidget、get、materialconfig 均漏拦；同时兼容 eapi。
+
+# ===== 后续增强：高德地图开屏 / 推广 =====
+
+# ===== 后续增强：爱思全能版开屏 =====
+^https?:\/\/list-app-m\.i4\.cn\/adclickcb\.xhtml - reject
+^https?:\/\/d\.image\.i4\.cn\/adInfo\/ - reject
+
+# ===== 微博 / 微博国际版 =====
+^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?.*a=get_coopen_ads(?:&|$).* - reject
+^https?:\/\/api\.weibo\.cn\/2\/ad\/weibointl(?:\?|$).* - reject
+^https?:\/\/tqt\.weibo\.cn\/.*advert - reject
+^https?:\/\/tqt\.weibo\.cn\/overall\/redirect\.php\?r=(tqt_sdkad|tqtad) - reject
+
+# ===== 豆瓣 =====
+^https?:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/pangle\/setting\/.*package_name=com\.douban\.frodo.* - reject
+# 返回空 JSON，避免仅断连接；frodo 分支只覆盖明确广告路径。
+# fmz200 的豆瓣广告素材专用路径；不拦普通封面、海报、头像。
+^https?:\/\/img\d+\.doubanio\.com\/view\/dale-online\/dale_ad\/ - reject
+
+# ===== 小宇宙：只保留开屏，不再拦 AI / 分类 / 搜索等正常功能 =====
+
+# ===== B站：只保留开屏 =====
+
+# ===== 微信公众号 =====
+^https?:\/\/mp\.weixin\.qq\.com\/wapad\/getaddata\?action=getad - reject
+^https?:\/\/mp\.weixin\.qq\.com\/wapad\/reportaddata\?action=exposure_report - reject
+
+# ===== 航旅纵横 =====
+^https?:\/\/(discardrp|startup|home)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+# ===== 京东：保留明确广告/启动素材接口 =====
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=queryMaterialAdverts(?:&|$) - reject
+^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/ - reject
+^https?:\/\/m\.360buyimg\.com\/babel\/jfs\/t1\/[0-9]{6}\/[0-9]{2}\/[0-9]{5}\/[0-9]{6}\/.*\.jpg - reject
+
+# ===== 淘宝 =====
+
+# ===== 闲鱼：只保留开屏/搜索广告入口 =====
+# 闲鱼独立启动欢迎页：上游 R-Store 的已收录专属接口，不影响淘宝常规业务
+
+
+[Map Local]
+
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(?:activity|customer)\/(?:get_client_adv|get_startadv)(?:\?|\/|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(?:getHomePageAd|getWelcomeAd)(?:\?|\/|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/getDataFromService\?(?:[^&]*&)*methodType=topAdGet(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/mobileService\/activity\/homePopUpActivityNew\.htm(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.live\.home\.ads\.material\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads(?:&.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:interface\d*|ipv[46])\.music\.163\.com\/(?:eapi|xeapi)\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/prefetch\/select(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/loading\/current(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/iyunIds(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\d\.amap\.com\/ws\/feature\/preheat\/bootevent(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\d\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\d\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\/?(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/list-app-m\.i4\.cn\/getopfstadinfo\.xhtml data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.weibo\.cn\/2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.douban\.com\/v\d+\/app_ads\/.* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/frodo\.douban\.com\/api\/v\d+\/(?:app_ads\/|erebor\/feed_ad(?:\/|\?|$)|movie\/(?:ad|banner)(?:\/|\?|$)) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/flash-screen\/list(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/flash-mob\/list(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/(ad_|advertisement|getappmsgad) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome\/(?:[0-9.]+)\/?(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+
+# ===== 豆瓣 =====
+# feed 中常见广告数组
+
+# ===== 小宇宙 =====
+
+# ===== 微信公众号 =====
+
+# ===== B站 =====
+
+# ===== 百度网盘 =====
+^https?:\/\/pan\.baidu\.com\/.* response-body-replace-regex "\"advertise\":\{.*?\}," ""
+^https?:\/\/pan\.baidu\.com\/.* response-body-replace-regex "\"ads\":\[.*?\]" "\"ads\":[]"
+
+# ===== 航旅纵横 =====
+
+[Script]
+
+wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=f66cfde4259b7970, requires-body=true, max-size=0
+
+json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/|api\.xiaoyuzhoufm\.com\/|home\.umetrip\.com\/gateway\/api\/umetrip\/native|app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=077b6982d3001358, requires-body=true, max-size=0
+
+# 2026-11-01 高德启动图层接口：只移除明确的开屏控制字段
+amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=d70c59904f87b4ad, requires-body=true, max-size=0
+
+# ===== 京东缓存开屏/首页悬浮广告（仅清理已知广告字段） =====
+jd-cache-splash =type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=(?:start|welcomeHome|personinfoBusiness|myOrderInfo)(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/jd_ads_only.js?v=e471d46487767400, requires-body=true, max-size=0
+
+# ===== 闲鱼首页/同城信息流（仅删除 bizType=AD） =====
+xianyu-feed-ads =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/(?:mtop\.taobao\.idlehome\.home\.nextfresh|mtop\.taobao\.idle\.local\.home|mtop\.taobao\.idle\.home\.whale\.modulet)\/, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_feed_ads.js?v=7f4bd0698864ec64, requires-body=true, max-size=0
+# 闲鱼搜索结果：仅移除显式标记为广告的卡片，保留普通商品
+xianyu-search-ads =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_feed_ads.js?v=7f4bd0698864ec64, requires-body=true, max-size=0
+
+# ===== 闲鱼：开屏 / 广告场景恢复（2026-09-27 日志实证） =====
+xianyu-splash =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads\/(?:1\.0|2\.0)\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
+xianyu-scene-restore =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.scene\.restore\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
+xianyu-launch-report =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.app\.launch\.report\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
+
+# ===== B站四个开屏入口：返回空配置；版本参数用于刷新旧脚本缓存 =====
+bili-splash =type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|brand\/list|event\/list2)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/bilibili_splash_cache.js?v=f35ffc64a7031531, requires-body=true, max-size=0
+
+# 闲鱼 HTTPDNS：移除 acs/g-acs 专属解析，防止直连 IP 绕过 MITM/响应规则
+
+# ===== 住这儿：广告 API 返回空列表 =====
+zhuzher_ads_empty =type=http-response, pattern=^https?:\/\/api\.5th\.zone\/ads\/v3\/type\/\d+\/items(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/zhuzher_ads_empty.js?v=1ffd09662a2881f4, requires-body=true, max-size=0
+
+# ===== 豆瓣 =====
+
+# ===== B站 =====
+
+# ===== 淘宝：固定 fmz200 已审核版本，修复原远程脚本 404 =====
+taobao-guide =type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/5d5f63fcf98bc69d5f8f1b1bae6f86a01ee4bb97/Scripts/myBlockAds.js, requires-body=true, max-size=0
+taobao-poplayer =type=http-response, pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/5d5f63fcf98bc69d5f8f1b1bae6f86a01ee4bb97/Scripts/myBlockAds.js, requires-body=true, max-size=0
+
+[MITM]
+hostname = %APPEND% -apple-pay-gateway*.apple.com,-cn-apple-pay-gateway*.apple.com,-smp-device.apple.com,-*-smp-device.apple.com,-tv.apple.com,-*.tv.apple.com,-videos.apple.com,-*.videos.apple.com,-itunes.apple.com,-*.itunes.apple.com,-tv.applemusic.com,-appletv.com,-*.appletv.com,-mzstatic.com,-*.mzstatic.com,-youtube.com,-*.youtube.com,-youtu.be,-*.youtu.be,-youtube.googleapis.com,-ytimg.com,-*.ytimg.com,-youtube-nocookie.com,-*.youtube-nocookie.com,-weixin110.qq.com,-*.weixin110.qq.com,-security.wechat.com,-*.security.wechat.com,-pan.baidu.com,-*.pan.baidu.com,-grpc.biliapi.net,-i.vip.iqiyi.com,mp.weixin.qq.com,weibointl.api.weibo.cn,api.weibo.cn,tqt.weibo.cn,webcast-open.douyin.com,api.douban.com,frodo.douban.com,img*.doubanio.com,api.xiaoyuzhoufm.com,app.bilibili.com,api.bilibili.com,discardrp.umetrip.com,startup.umetrip.com,home.umetrip.com,114.115.217.129,m.360buyimg.com,acs.m.taobao.com,guide-acs.m.taobao.com,poplayer.template.alibaba.com,acs.m.goofish.com,g-acs.m.goofish.com,m1.amap.com,m2.amap.com,m3.amap.com,m4.amap.com,m5.amap.com,m6.amap.com,m7.amap.com,m8.amap.com,m9.amap.com,oss.amap.com,list-app-m.i4.cn,d.image.i4.cn,interface*.music.163.com,ipv4.music.163.com,ipv6.music.163.com,mmgr.gtimg.com,z.onewo.com,api.5th.zone,newclient.map.baidu.com,mea.meitudata.com,thor.weidian.com,api.xiachufang.com,api.m.jd.com,m.client.10010.com,h5.m.goofish.com
+
