@@ -1,0 +1,32 @@
+#!name=MUSE Spotify Adblock
+#!desc=手机 Clash 专用：Spotify 去广告域名规则。跟电脑上 MUSE-spotify-adblock.yaml 同一份 29 个域名（RVX-Spotify 25 个 + DoubleClick 4 个），只拦广告与追踪域名，不动音乐本身。注意：spclient.wg.spotify.com 这一条可能影响电台和每日推荐，如果 Spotify 打不开或电台不能用，先把这个模块关掉告诉我，我把那条拿掉。
+[Rule]
+DOMAIN-SUFFIX,ads.spotify.com,REJECT
+DOMAIN-SUFFIX,spclient.wg.spotify.com,REJECT
+DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,REJECT
+DOMAIN-SUFFIX,audio2.spotify.com,REJECT
+DOMAIN-SUFFIX,analytics.spotify.com,REJECT
+DOMAIN-SUFFIX,adstats.spotify.com,REJECT
+DOMAIN-SUFFIX,adeventtracker.spotify.com,REJECT
+DOMAIN-SUFFIX,tracking.spotify.com,REJECT
+DOMAIN-SUFFIX,log.spotify.com,REJECT
+DOMAIN-SUFFIX,crashdump.spotify.com,REJECT
+DOMAIN-SUFFIX,sponsored-recommendations.spotify.com,REJECT
+DOMAIN-SUFFIX,desktop.spotify.com,REJECT
+DOMAIN-SUFFIX,weblb-wg.gslb.spotify.com,REJECT
+DOMAIN-SUFFIX,redirect.spotify.net,REJECT
+DOMAIN-SUFFIX,firebaseinstallations.googleapis.com,REJECT
+DOMAIN-SUFFIX,firebase-settings.crashlytics.com,REJECT
+DOMAIN-SUFFIX,cdn.branch.io,REJECT
+DOMAIN-SUFFIX,api2.branch.io,REJECT
+DOMAIN-SUFFIX,pagead2.googlesyndication.com,REJECT
+DOMAIN-SUFFIX,bs.serving-sys.com,REJECT
+DOMAIN-SUFFIX,bounceexchange.com,REJECT
+DOMAIN-SUFFIX,sb.scorecardresearch.com,REJECT
+DOMAIN-SUFFIX,b.scorecardresearch.com,REJECT
+DOMAIN-SUFFIX,segment-data-us-east.zqtk.net,REJECT
+DOMAIN-SUFFIX,live.ravelin.click,REJECT
+DOMAIN-SUFFIX,pubads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,securepubads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
